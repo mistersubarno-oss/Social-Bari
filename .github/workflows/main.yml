@@ -1,3 +1,4 @@
+
 name: Build Social-Bari APK
 
 on:
@@ -29,6 +30,20 @@ jobs:
         run: |
           mkdir project
           unzip -q social-bari-dec-8-2026-11-59-50-pm.zip -d project
+
+      - name: Generate Debug Keystore
+        working-directory: project
+        run: |
+          keytool -genkeypair -v \
+            -keystore debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -keyalg RSA \
+            -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -noprompt
 
       - name: Build APK
         run: |
