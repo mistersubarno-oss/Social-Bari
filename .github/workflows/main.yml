@@ -29,8 +29,7 @@ jobs:
       - name: Extract Android project
         run: |
           mkdir project
-          unzip -q social-bari-dec-8-2026-11-59-50-pm.zip -d project
-
+          unzip -q social-bari-dec-9-2026-12-09-42-am.zip -d project
       - name: Generate Debug Keystore
         working-directory: project
         run: |
